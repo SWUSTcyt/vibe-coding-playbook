@@ -95,10 +95,12 @@ python scripts/sync-skills.py --install /path/to/your-project --check
 ### 在项目中使用
 
 1. 阅读 `AGENTS.md` / `CONTEXT_INDEX.md` 定位所需信息
-2. 调用 `plan-spec` skill 做 Spec Review（模板 `templates/spec-template.md`；有 UI 的产品先定用户使用路径与主/次布局）
-3. 调用 `plan-breakdown` 拆 Epic → Milestone → Issue（带 P0-P3 验收标准）
-4. 写 Plan Document（<500 tokens）到 `docs/plans/`
+2. 需求模糊时用 `plan-spec` 先弄清谁拿结果做什么、怎样算办成，再写需求规格（`templates/spec-template.md`）。有 UI 的产品还要确定用户使用路径与主/次布局
+3. 用 `plan-breakdown` 选出即使后续取消也能独立使用的阶段成果，先验证会推翻方案的风险。完整拆分按已冻结的规格映射到 Epic → Milestone → Issue，带 P0-P3 验收标准
+4. 用 `PLAN.md` 保留当前阶段和活跃项入口（≤500 tokens）。已有计划只更新变化，不重复建档
 5. 按阶段调用 `skills/`（execute-implement / verify-test / verify-review / verify-release / observe-session / improve-retro）
+
+复杂流程默认围绕一张图讨论。先看范围、取舍、关键风险和需要决定的事，细节按需展开。简单改字等小任务保留最小规划和检查，无需另画图或写完整规格。见[回归示例](docs/plans/2026-12-13-workflow-decisions.md)。
 
 ### 保持 Skill 同步
 
