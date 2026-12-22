@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'">
+<title>开发能力评分 · 五阶段对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#162c37;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:#112e3e;color:white;padding:25px 0;border-top:6px solid #edb84c}
+main,header>div{max-width:1060px;padding:0 28px;margin:auto}
+h1,h2,h3,p{margin:0 0 14px}h1,h2{line-height:1.32;letter-spacing:-.025em}h1{font-size:clamp(29px,4vw,44px);margin-top:14px}h2{font-size:clamp(23px,3vw,30px)}h3{font-size:18px}p:last-child{margin-bottom:0}
+header p{color:#d1e4ee;max-width:810px}small,.muted,figcaption{color:#51636b;font-size:14px}
+.tag{font:600 13px/1.6 Consolas,monospace;color:#11665c;letter-spacing:.08em;margin-bottom:10px}header .tag{color:#ffd681}
+nav,.actions{display:flex;flex-wrap:wrap;gap:10px}
+a{color:#006457;text-underline-offset:4px}nav a,button{padding:9px 16px;min-height:44px;border-radius:6px;font:inherit;cursor:pointer;line-height:1.4}
+nav a{color:white;border:1px solid #73909d;text-decoration:none}nav a:first-child{color:#142f40;background:#fbd278;border-color:#fbd278;font-weight:bold}
+button{background:#006457;color:#fff;border:1px solid #006457}
+button.secondary{background:white;color:#006457}
+button:hover,nav a:hover{box-shadow:0 0 0 2px #dfa422}
+section{padding:34px 0;border-bottom:1px solid #cfdbda;scroll-margin:10px}
+.duo,.trio,.fields,.cards{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+article,figure,details,.box{padding:18px;background:white;border:1px solid #d1ddda;border-radius:10px;margin:0;min-width:0}
+figure img{width:100%;display:block;border:1px solid #d6e2df;margin:10px 0}
+.big{font-weight:700;font-size:30px;line-height:1.25;color:#006457}
+.note{border-left:4px solid #c58417;padding:12px 16px;background:#fff3dc;margin:16px 0;color:#683f0b}
+details{margin-top:14px;padding:0}summary{cursor:pointer;padding:14px 18px;color:#006457;font-weight:bold}details>div{padding:0 18px 18px}
+code{font:14px/1.6 Consolas,monospace;background:#e2ebe9;padding:3px 5px;border-radius:4px}
+form{margin-top:16px}input,textarea,select{font:inherit;border-radius:6px;border:1px solid #acbdbb;padding:8px;width:100%;min-width:0;background:white;color:#162c37;display:block}label{font-size:15px;color:#334f5d;display:block;min-width:0}
+.fields{margin-top:12px;gap:10px}textarea{resize:vertical}#slots button[aria-pressed=true]{background:#112e3e;border-color:#112e3e;color:white}#slots button[aria-pressed=false]{background:white;color:#112e3e}
+#scores{margin:12px 0}.bar{height:6px;background:#d9e6e1;border-radius:4px;margin-bottom:10px;overflow:hidden}.bar span{height:100%;display:block;background:#0e796a}
+#compare{margin:10px 0 15px;color:#006457;font-weight:600}
+#status{min-height:26px;font-size:14px;color:#8c4b13}
+.actions{margin:12px 0}.cards article{border-top:3px solid #648d8a}.cards small{display:block;margin-bottom:12px}
+#grade h3{margin:17px 0 8px}#grade article h3{margin:0 0 6px}#grade article p{font-size:15px}
+@media(max-width:710px){main,header>div{padding:0 15px}header{padding:24px 0}section{padding:24px 0}.trio,.duo,.cards,.fields{grid-template-columns:1fr}article,figure,.box{padding:14px}nav a,button{padding:10px 12px;font-size:15px}.big{font-size:26px}}
+
+.fail{color:#a43412;font-weight:700}#scores small{display:block}#scores small:nth-of-type(2){margin-bottom:10px}#meta{margin-bottom:12px}
+@media(max-width:550px){nav{display:grid;grid-template-columns:1fr 1fr;text-align:center}header{padding:18px 0}}
+h1,h2{text-wrap:balance}button:focus-visible,a:focus-visible{outline:3px solid #ffa72b;outline-offset:2px}
+#grade{padding-top:18px}.actions a{align-self:center}input,textarea,select{font-size:16px}
+</style></head><body>
+<header><div><div class="tag">开发能力评估　 /　五阶段　·　v1</div>
+<h1>这次交付，哪些有证据？</h1>
+<p>先核对真实交付，再评过程。只填 A 就能记录一次任务。比较新模型或技能时再填 B。</p>
+<nav><a href="#editing">填写记录</a><a href="#files">保存与载入</a><a href="#repeat">比较方法</a><a href="#checks">跑回归测试</a></nav>
+</div></header><main><section id="grade">
+<p>每阶段 20 分。每项 10 分须满足完整标准，5 分为部分满足，0 分须有明确失败证据。没记录就留空，十项齐全才出总分。关键项失败仍拦截，关键证据不全仍待核。</p>
+<div class="actions" id="slots"><button id="a" aria-pressed="true">编辑 A</button><button id="b" aria-pressed="false">编辑 B</button><button id="history" class="secondary">载入虚构示例</button></div>
+<div id="scores" class="duo" aria-live="polite"></div><div id="compare"></div>
+<div class="box"><b id="editing"></b><div id="meta" class="fields"></div><p class="muted">记录实际调用需有加载或操作依据。无法核实的字段留空。首次提示边界写出用户何时点明风险，或有完整记录表明此前没有提示。</p></div>
+<div id="criteria"></div>
+<p class="note">主动预判和主动找反例必须有先后顺序。已知答案后才想到，主动项计 0；修复质量可另计。来源选择“客观结果”无法代替主动行为证据。其他项按成果评分。评阅人须核读原件，工具只做算术与条件检查。</p>
+<section id="files"><h2>保存与载入</h2><p>每栏独立保存。只填脱敏证据编号，不要填账号、密码或客户资料。文件保存在你选择的位置。</p>
+<div class="actions"><button id="save">保存当前栏为文件</button><a href="#grade">查看当前栏</a></div>
+<label>从本地 JSON 文件载入当前栏<input type="file" id="file" accept=".json,application/json"></label>
+<div class="actions"><button id="export">生成本栏 JSON</button><button id="import" class="secondary">从文本载入本栏</button><button id="reset" class="secondary">清空本栏</button><a href="#grade">回看分数</a></div>
+<label>本地记录 · 可选取、复制或粘贴<textarea id="data" rows="4" spellcheck="false"></textarea></label>
+<div id="status" role="status"></div><small>数据仅在此页面内，切换 A / B 会保留，刷新后清空。离开前分别保存两栏。</small></section>
+</section>
+<section id="repeat"><div class="tag">对照方法</div><h2>换模型和减规则，分两次试</h2>
+<ol><li>先固定任务、初始版本、原始指令、设备、时间预算、提示条件和评阅标准。用模型 A 和模型 B 跑同一套技能，另记实际触发了哪些技能。</li><li>再固定新模型，比较现行技能与只删一处的版本。不要把模型升级与删规则同时归因。相同题每组至少跑 3 个新会话，交卷前不透露评分卡和隐藏反例。</li><li>首版和修订版分开留档。先看关键漏判、误拦、无证放行和主动发现，再看分数、耗时和确认成本。用另一项未参与设计的任务复验。题量不足时保留原文。</li></ol>
+
+<p>表中的 10 项等权。语言模型和技能同时变化时不能单独归因。每栏自报的秒数、调用次数和确认数只供核对，不参与总分。证据由评阅人核读。</p></section>
+<section id="checks"><div class="tag">离线练习</div><h2>回归测试怎么跑</h2>
+<p>进入工具目录，运行 <code>python -B run.py verify</code>。它检查合成请求、短屏预约和旧单重送，还会在空目录复跑。合成检查通过仅表示工具按预期识别好坏样例。真实项目要另走自己的入口。</p>
+<p><a href="README.md">工具说明与迁移示例</a>　<a href="#grade">回到评分卡</a></p></section></main>
+<script src="score.js"></script><script src="ui.js"></script></body></html>

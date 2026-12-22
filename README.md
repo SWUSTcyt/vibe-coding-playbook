@@ -39,6 +39,7 @@ docs/
 skills/                              # 八个流程 Skill 和按需使用的 frontend-flow 真源
 templates/                           # Spec / Plan / Issue / 证据合同 / 发布清单等模板
 scripts/sync-skills.py               # 把 skills/ 同步到各工具目录（支持 --install / --check）
+tools/workflow-check/                # 可单独复制的离线回归练习、五阶段评分卡和触摸助手
 .cursor/  rules/ + skills/           # Cursor 加载位（rules 常驻 + skills 副本）
 .claude/  agents/ + skills/          # Claude Code 加载位（subagents + skills 副本）
 reference/
@@ -100,6 +101,13 @@ python scripts/sync-skills.py --install /path/to/your-project --check
 - **处理手机报错**　“用 frontend-flow 复现保存失败。先看当时能看到什么，再试手指能否滑到重试按钮，点按后核对保存结果。”
 
 已有 Playwright 测试的项目可以[在操作前留存画面](skills/frontend-flow/references/visual-pass.md)。截图只用模拟或获准的脱敏数据。维护者可用 Node.js 24 在仓库根目录运行 `node --test tests/frontend-flow.test.cjs` 检查测量和报告脚本。模拟测试不能代替真实产品验收。
+
+### 按需验证工作流
+
+可以单独复制 [工作流验收工具](tools/workflow-check/README.md) 所在目录。它不随技能安装，也不会给日常任务添加步骤。手机触摸与报错验收方法已写进 [前端指南](reference/ui-frontend-guide.md)，随现有安装流程分发。
+
+- 记录一次任务或比较两次开发时，在本地浏览器打开 `tools/workflow-check/index.html`。按证据填五个阶段，分别保存 A、B 文件。工具不会自动读取项目或调用模型。
+- 自测工具时，运行 `python -B -X utf8 tools/workflow-check/run.py verify`。它会生成独立的 `kit.zip`，并在空目录复跑。合成样例的结果不能用于放行你的产品。
 
 ### 在项目中使用
 

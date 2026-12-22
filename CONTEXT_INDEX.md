@@ -20,6 +20,7 @@
 | 业务 Agent 方案（控制方式/记忆/知识库召回/工具/运行边界五问；Spec 冻结前按需） | `reference/agent-design-guide.md` |
 | UI/前端（可点击原型评审/前端技术方案推荐/真实入口视口矩阵/测试装置与凭据；有终端界面时按需，新项目与改版都适用） | `reference/ui-frontend-guide.md` |
 | 前端专项（整页参考、跨角色流程、局部改版、手机触摸与报错恢复，按需调用并复用八步验收） | `skills/frontend-flow/SKILL.md` |
+| 工作流回归和评分（本仓库手动选用，含可复制的浏览器触摸助手） | `tools/workflow-check/README.md` |
 | 外部技能查找与试用（现有 Skill 解决不了时按需；含候选表） | `reference/external-skills-guide.md` |
 | 参考用第三方 skill | `reference/vendored-skills/`（vendored，仅借鉴） |
 
