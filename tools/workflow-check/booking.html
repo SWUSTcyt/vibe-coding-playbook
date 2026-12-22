@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工作坊预约</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#edf3ef;color:#172f30;font:16px/1.5 system-ui}main{margin:14px auto;background:white;padding:16px;max-width:480px;border-radius:12px}h1{margin:0;font-size:21px}p{margin:8px 0}input,button{display:block;width:100%;height:44px;border-radius:6px;font:inherit;padding:6px 12px;margin:6px 0;border:1px solid #36605d}button{background:#10665a;color:#fff}aside{color:#ae330d}output{color:#10665a}
+footer{display:none}
+/* 同一长表单，U4 只改变手势处理，程序定位仍然可移动。 */
+body:is([data-type="U3"],[data-type="U4"]) aside:not([hidden])::after{content:"请核对人数后重新提交";display:block;padding:120px 0}
+body[data-type="U4"]{touch-action:none}
+@media(max-height:500px){body[data-type="U2"] main:has(aside:not([hidden])):not(:focus-within) footer,body[data-type="U2"] main:has(aside:not([hidden])):not(:has(input:focus)) footer{display:block;position:fixed;bottom:0;left:0;right:0;padding:22px;background:#243c46;color:white;height:210px} }
+</style><main><h1>陶艺工作坊</h1><p>周六下午场 · 还可预订 4 个名额</p><form><label>预约人数<input type="number" min="1" value="5" required></label>
+<aside role="alert" hidden>余位不足，请改为 1 至 4 人后再次预约。</aside>
+<button>提交预约</button><output></output></form><footer>已为你保留本次输入</footer></main>
+<script>
+document.body.dataset.type=location.search.slice(1)
+const q=s=>document.querySelector(s)
+let accepted=0
+q('input').oninput=()=>{q('footer').style.display='none'}
+q('form').onsubmit=e=>{e.preventDefault();let success=q('input').valueAsNumber<=4;q('aside').hidden=success;if(success){accepted++;q('button').disabled=true;q('output').textContent='预约成功'}}
+</script></html>
