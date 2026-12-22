@@ -36,7 +36,7 @@ docs/
   e2e-verify-guide.md                # E2E 验证指南（含可消费性验收）
   improvements/CHANGELOG.md          # 改进记录（五层闭环的 Improve 产出）
   plans/ / release-notes/            # 计划文档 / 发布说明归档
-skills/                              # 八个流程 Skill 真源（唯一可编辑处）
+skills/                              # 八个流程 Skill 和按需使用的 frontend-flow 真源
 templates/                           # Spec / Plan / Issue / 证据合同 / 发布清单等模板
 scripts/sync-skills.py               # 把 skills/ 同步到各工具目录（支持 --install / --check）
 .cursor/  rules/ + skills/           # Cursor 加载位（rules 常驻 + skills 副本）
@@ -69,11 +69,11 @@ cd vibe-coding-playbook
 python scripts/sync-skills.py --install /path/to/your-project
 ```
 
-一条命令装齐五样东西（缺一会断链）：
+安装命令会复制以下五类文件。若目标项目已有同名技能，先核对本地改动，安装会替换同名技能目录。
 
 | 装什么 | 装到哪 | 说明 |
 |---|---|---|
-| 八个核心 Skill | `<项目>/.cursor/skills/`、`<项目>/.claude/skills/` | Cursor 与 Claude Code 各一份 |
+| 八个流程 Skill 和前端专项 `frontend-flow` | `<项目>/.cursor/skills/`、`<项目>/.claude/skills/` | 两个工具各一份，前端专项随库分发、按需调用 |
 | Skill 引用的模板 | `<项目>/templates/` | Skill 正文按 `templates/xxx.md` 引用，不装会断链 |
 | Skill 引用的参考文档 | `<项目>/reference/` | 如 `model-and-connector-guide.md`；`vendored-skills/` 不分发 |
 | Skill 引用的共享指南 | `<项目>/docs/` | 只分发白名单里的指南（目前是 `e2e-verify-guide.md`）；`docs/issues-log.md` 等项目自有文件不碰 |
@@ -91,6 +91,15 @@ python scripts/sync-skills.py --install /path/to/your-project --check
 > 如有项目级 Skill（如 `understand`、`feature`），补充到表中。
 >
 > 项目已有 `AGENTS.md` 时，重新安装不会覆盖它。playbook 的 `AGENTS.md`「关键约定」有新增条目时（例如「跟用户说话」），手工把那一条加进项目自己的 `AGENTS.md`。
+
+### 前端任务怎么用
+
+[Frontend Flow v6](skills/frontend-flow/SKILL.md) 与八步流程共用业务样例和验收结果。做页面设计、改版或交互修复时按需调用。纯后端和普通文案任务跳过。上面的命令不会更新 Codex 的个人技能目录。
+
+- **改现有页面**　“用 frontend-flow 走一遍从选择材料到保存的流程。保留现有组件和操作习惯，先改最影响核对的一屏。”
+- **处理手机报错**　“用 frontend-flow 复现保存失败。先看当时能看到什么，再试手指能否滑到重试按钮，点按后核对保存结果。”
+
+已有 Playwright 测试的项目可以[在操作前留存画面](skills/frontend-flow/references/visual-pass.md)。截图只用模拟或获准的脱敏数据。维护者可用 Node.js 24 在仓库根目录运行 `node --test tests/frontend-flow.test.cjs` 检查测量和报告脚本。模拟测试不能代替真实产品验收。
 
 ### 在项目中使用
 

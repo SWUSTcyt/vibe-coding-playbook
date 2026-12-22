@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端设计与验收"
+  short_description: "按参考打磨真实业务页面，需要时比较整页方向，验证桌面和手机上的操作"
+  default_prompt: "用 $frontend-flow 结合我的参考和实际任务设计关键页面，给我看你推荐的效果和取舍。"
