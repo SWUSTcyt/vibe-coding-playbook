@@ -82,10 +82,22 @@ def practice():
     return ("ok" if ok else "wrong"), dict(records=records, minutes=minutes)
 
 
-def motion(trace, error, edit):
+def motion(trace, error, edit, size=(320,420)):
     """区分手势带来的位移、提前跳转与无法滑动。"""
     if not trace or not trace.get("steps") or len(trace["steps"]) < 2:
         raise Blocked("缺少滑动前后记录")
+    # 仅验证本练习的固定手势，定位结果不能代替触摸事件。
+    width, height = size
+    x, start, end = width / 2, height - 35, 40
+    if trace.get("swipe") != dict(x=x, start=start, end=end):
+        raise Blocked("上滑起止位置缺失或与视口不符")
+    gesture = [["touchStart", x, start]] + [
+        ["touchMove", x, start+(end-start)*i/10] for i in range(1, 11)
+    ] + [["touchEnd"]]
+    count = len(trace["steps"]) - 1
+    if (count not in (1, 2) or trace.get("gestures") != [gesture]*count
+            or type(trace.get("ready")) is not bool):
+        raise Blocked("触摸事件缺失或与移动过程不符")
     first, last = trace["steps"][0], trace["steps"][-1]
     if (error["button"]["inside"] or edit["button"]["inside"] or first["inside"]
             or first["scroll"] != edit["scrollY"] or first["y"] != edit["button"]["y"]
@@ -120,7 +132,7 @@ def screen(row, png, gesture=False):
             or before["accepted"] != 0 or edit["accepted"] != 0 or edit["disabled"]):
         return "wrong"
     if gesture:
-        status = motion(row.get("touch"), error, edit)
+        status = motion(row.get("touch"), error, edit, row["size"])
         if status == "locked":
             return status if done is None and final["accepted"] == 0 and not final["hidden"] else "wrong"
         if status != "ok":

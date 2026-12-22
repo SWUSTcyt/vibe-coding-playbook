@@ -15,20 +15,26 @@ export async function reach({send,measure,swipe,limit=4}){
   const {x,start,end}=swipe
   if(![x,start,end].every(Number.isFinite)||x<0||end<0||end>=start||
      !Number.isInteger(limit)||limit<1||limit>20)throw Error('上滑参数无效')
-  const steps=[await measure()]
+  const steps=[await measure()],gestures=[]
   while(!usable(steps.at(-1)) && steps.length<=limit){
-    await dispatch(send,'touchStart',{x,y:start})
+    const events=[]
+    const record=async(type,point)=>{
+      await dispatch(send,type,point)
+      events.push(point?[type,point.x,point.y]:[type])
+    }
+    await record('touchStart',{x,y:start})
     try{
       for(let i=1;i<=10;i++){
         await pause(20)
-        await dispatch(send,'touchMove',{x,y:start+(end-start)*i/10})
+        await record('touchMove',{x,y:start+(end-start)*i/10})
       }
       await pause(100)
     }finally{
-      await dispatch(send,'touchEnd')
+      await record('touchEnd')
     }
     await pause(160)
+    gestures.push(events)
     steps.push(await measure())
   }
-  return {ready:usable(steps.at(-1)),steps,swipe}
+  return {ready:usable(steps.at(-1)),steps,swipe,gestures}
 }

@@ -106,6 +106,8 @@ def verify(folder):
             if clean["exit"] == 2:
                 raise Blocked(str(clean["errors"]))
             assert clean["exit"] == 0 and comparable(clean) == comparable(real), "复跑有差异"
+            # 模拟放进采用 ES 模块的前端项目，独立工具不改变该项目设置。
+            (temp / "package.json").write_text('{"type":"module"}', encoding="utf8")
             for label, args in [
                 ("node_tests", ["--test", "--experimental-test-coverage", "--test-coverage-lines=80",
                                 "--test-coverage-include=**/score.js", "--test-coverage-include=**/touch.mjs",

@@ -39,6 +39,7 @@ function update(){
  $('compare').textContent=Score.compare(...records).reason
 }
 function render(){
+ $('data').value=''
  for(const [id,label] of [['save','保存'],['export','生成'],['import','从文本载入'],['reset','清空']]){
    $(id).textContent=label+' '+letter()+' 栏'+(id==='export'?' JSON':id==='save'?'文件':'')
  }
@@ -84,18 +85,23 @@ $('history').onclick=()=>{if(replace(sample()))$('status').textContent='虚构�
 $('a').onclick=()=>{current=0;render()}
 $('b').onclick=()=>{current=1;render()}
 $('export').onclick=()=>{
- $('data').value=JSON.stringify(active(),null,2);$('data').select()
+ try{$('data').value=Score.serialize(active())}
+ catch{$('data').value='';$('status').textContent='未生成。请先脱敏，移除个人资料、绝对路径和凭据。';return}
+ $('data').select()
  $('status').textContent='已生成 '+letter()+' 栏记录，可复制保存。'
 }
 $('import').onclick=()=>{
- try{if(replace(JSON.parse($('data').value)))$('status').textContent='已载入 '+letter()+' 栏。'}
- catch{$('status').textContent='没有载入。请检查 JSON 版本和字段。'}
+ try{if(replace(Score.parse($('data').value)))$('status').textContent='已载入 '+letter()+' 栏。'}
+ catch{$('status').textContent='没有载入。请检查脱敏、格式、版本和重复字段。'}
 }
 $('reset').onclick=()=>replace(Score.blank())
 render()
 
 $('save').onclick=()=>{
- const blob=new Blob([JSON.stringify(active(),null,2)],{type:'application/json'})
+ let text
+ try{text=Score.serialize(active())}
+ catch{$('status').textContent='未保存。请先脱敏，移除个人资料、绝对路径和凭据。';return}
+ const blob=new Blob([text],{type:'application/json'})
  const url=URL.createObjectURL(blob)
  const a=document.createElement('a')
  a.href=url
@@ -109,9 +115,9 @@ $('file').onchange=async e=>{
  if(!file)return
  try{
    if(file.size>1024*1024)throw Error()
-   const data=JSON.parse(await file.text())
+   const data=Score.parse(await file.text())
    if(current!==slot)throw Error()
    if(replace(data))$('status').textContent='已载入 '+letter()+' 栏。'
- }catch{$('status').textContent='未载入。请检查当前栏、文件格式和大小（上限 1 MB）。'}
+ }catch{$('status').textContent='未载入。请检查当前栏、脱敏、重复字段、文件格式和大小（上限 1 MB）。'}
  finally{input.value=''}
 }

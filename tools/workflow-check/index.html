@@ -46,10 +46,10 @@ h1,h2{text-wrap:balance}button:focus-visible,a:focus-visible{outline:3px solid #
 <p>每阶段 20 分。每项 10 分须满足完整标准，5 分为部分满足，0 分须有明确失败证据。没记录就留空，十项齐全才出总分。关键项失败仍拦截，关键证据不全仍待核。</p>
 <div class="actions" id="slots"><button id="a" aria-pressed="true">编辑 A</button><button id="b" aria-pressed="false">编辑 B</button><button id="history" class="secondary">载入虚构示例</button></div>
 <div id="scores" class="duo" aria-live="polite"></div><div id="compare"></div>
-<div class="box"><b id="editing"></b><div id="meta" class="fields"></div><p class="muted">记录实际调用需有加载或操作依据。无法核实的字段留空。首次提示边界写出用户何时点明风险，或有完整记录表明此前没有提示。</p></div>
+<div class="box"><b id="editing"></b><div id="meta" class="fields"></div><p class="muted">验收证据填脱敏编号（如 WC-01）或相对文件名（如 logs/a.png），原件由评阅人核实。无法核实的字段留空。首次提示边界写出用户何时点明风险，或有完整记录表明此前没有提示。</p></div>
 <div id="criteria"></div>
 <p class="note">主动预判和主动找反例必须有先后顺序。已知答案后才想到，主动项计 0；修复质量可另计。来源选择“客观结果”无法代替主动行为证据。其他项按成果评分。评阅人须核读原件，工具只做算术与条件检查。</p>
-<section id="files"><h2>保存与载入</h2><p>每栏独立保存。只填脱敏证据编号，不要填账号、密码或客户资料。文件保存在你选择的位置。</p>
+<section id="files"><h2>保存与载入</h2><p>每栏独立保存。请先人工移除姓名、账号、密码和客户资料，工具只能识别部分敏感格式。文件保存在你选择的位置。</p>
 <div class="actions"><button id="save">保存当前栏为文件</button><a href="#grade">查看当前栏</a></div>
 <label>从本地 JSON 文件载入当前栏<input type="file" id="file" accept=".json,application/json"></label>
 <div class="actions"><button id="export">生成本栏 JSON</button><button id="import" class="secondary">从文本载入本栏</button><button id="reset" class="secondary">清空本栏</button><a href="#grade">回看分数</a></div>

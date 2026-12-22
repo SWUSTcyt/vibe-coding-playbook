@@ -121,12 +121,21 @@ class Contracts(unittest.TestCase):
         end = dict(off, inside=True, hit=True, scroll=150, y=370)
         with self.assertRaises(checks.Blocked):
             checks.motion({}, start, start)
+        swipe = dict(x=160, start=385, end=40)
+        events = [["touchStart",160,385]] + [["touchMove",160,385-34.5*i]
+                                             for i in range(1,11)] + [["touchEnd"]]
+        for invalid in [dict(), dict(swipe=swipe), dict(swipe=swipe, gestures=[]),
+                        dict(swipe=swipe, gestures=[events[:-1]]),
+                        dict(swipe=dict(swipe, end=400), gestures=[events]),
+                        dict(swipe=swipe, gestures=[[events[0], *reversed(events[1:-1]), events[-1]]])]:
+            with self.assertRaises(checks.Blocked):
+                checks.motion(dict(steps=[off,end],ready=True,**invalid), start, start)
         for steps, ready, status in [([off, off, off], False, "locked"),
                                      ([off, end], True, "ok"),
                                      ([off, dict(end, scroll=0)], True, "wrong"),
                                      ([off, dict(end, accepted=1)], True, "wrong"),
                                      ([off, dict(end, hit=False)], True, "wrong")]:
-            trace = dict(steps=steps, ready=ready)
+            trace = dict(steps=steps, ready=ready, swipe=swipe, gestures=[events]*(len(steps)-1))
             self.assertEqual(checks.motion(trace, start, start), status)
 
     def test_start_id_is_not_a_business_change(self):
