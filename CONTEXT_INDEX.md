@@ -14,6 +14,7 @@
 | 总览 & 铁律 & 速览表 | `README.md` |
 | 跨工具入口（铁律+五层+skill 指引） | `AGENTS.md` |
 | SKILL.md 写作规范 | `reference/SKILL-writing-guide.md` |
+| 批量取证、打包、下载或复制环境预计大量写盘时（可用系统读数，不自动清理，旧副本先校验） | `reference/storage-guide.md` |
 | 服务化重构参考（契约/分层/关注点剥离） | `reference/service-refactor-guide.md` |
 | 项目架构可见性（何时写总览、何时不写；多能力或跨目录时按需） | `reference/architecture-visibility-guide.md` |
 | 模型/外部服务/连接器工程指南（失败关闭/三层不变量/连接器隔离/四层数据） | `reference/model-and-connector-guide.md` |
