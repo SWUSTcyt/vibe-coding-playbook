@@ -88,6 +88,8 @@ python scripts/sync-skills.py --install /path/to/your-project --check
 
 该命令按内容哈希比对 Skill，以及 Skill 引用的模板、`reference/*.md` 和共享指南：缺失或与本仓库版本不一致都报错并返回非 0，重新 `--install` 即可修复。`AGENTS.md` 归项目所有，不比对内容。
 
+预计大量写盘时，开发和测试共用[存储指南](reference/storage-guide.md)。没有专项工具也能用系统读数，不自动清理。普通任务跳过。旧项目先用上面的命令校验副本，确认并保留本地差异后再更新。
+
 > 装好后按项目实际情况修改 `AGENTS.md` 的「Skill 调用指引」表格，
 > 如有项目级 Skill（如 `understand`、`feature`），补充到表中。
 >
