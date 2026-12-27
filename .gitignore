@@ -19,3 +19,6 @@ venv/
 
 # 临时文件
 commit-msg.txt
+
+# 批量升级的本地项目路径、差异备份与核验记录
+/.workflow-updates/
