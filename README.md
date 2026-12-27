@@ -95,6 +95,12 @@ python scripts/sync-skills.py --install /path/to/your-project --check
 >
 > 项目已有 `AGENTS.md` 时，重新安装不会覆盖它。playbook 的 `AGENTS.md`「关键约定」有新增条目时（例如「跟用户说话」），手工把那一条加进项目自己的 `AGENTS.md`。
 
+### 产品方向还没确定时
+
+在 `plan-spec` 理解目标时，按[产品决策指南](reference/product-decision-guide.md)选用本机已有的专项能力。立项取舍用 `test-product-idea`，企业试点用 `enterprise-discovery`，数据结论用 `check-metric`。已确定的开发和普通修复跳过。
+
+安装命令会带上这份指南，不安装三个专项技能。缺少技能时可直接按指南继续。旧项目先用上面的 `--check` 核对并保留本地差异。项目技能目录中的额外技能仍会被校验列为“多余”，这不代表需要删除它们。
+
 ### 前端任务怎么用
 
 [Frontend Flow v6](skills/frontend-flow/SKILL.md) 与八步流程共用业务样例和验收结果。做页面设计、改版或交互修复时按需调用。纯后端和普通文案任务跳过。上面的命令不会更新 Codex 的个人技能目录。
