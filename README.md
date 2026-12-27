@@ -86,7 +86,7 @@ python scripts/sync-skills.py --install /path/to/your-project
 python scripts/sync-skills.py --install /path/to/your-project --check
 ```
 
-该命令按内容哈希比对 Skill，以及 Skill 引用的模板、`reference/*.md` 和共享指南：缺失或与本仓库版本不一致都报错并返回非 0，重新 `--install` 即可修复。`AGENTS.md` 归项目所有，不比对内容。
+该命令按内容哈希比对 Skill 及其引用的模板、`reference/*.md` 和共享指南。缺失或与本仓库版本不一致时返回非 0。先区分旧版和本地定制，避免重新安装覆盖同名目录。`AGENTS.md` 归项目所有，不比对内容。
 
 预计大量写盘时，开发和测试共用[存储指南](reference/storage-guide.md)。没有专项工具也能用系统读数，不自动清理。普通任务跳过。旧项目先用上面的命令校验副本，确认并保留本地差异后再更新。
 
@@ -94,6 +94,17 @@ python scripts/sync-skills.py --install /path/to/your-project --check
 > 如有项目级 Skill（如 `understand`、`feature`），补充到表中。
 >
 > 项目已有 `AGENTS.md` 时，重新安装不会覆盖它。playbook 的 `AGENTS.md`「关键约定」有新增条目时（例如「跟用户说话」），手工把那一条加进项目自己的 `AGENTS.md`。
+
+### 一次升级多个已有项目
+
+在可信的完整 Git 克隆中，用 Python 3.10 以上版本先预览，确认同级目录里哪些项目可以更新。第二行会从 `origin/master` 更新工作流源，再按已有入口更新副本。Windows 也可手动双击 [upgrade-workflows.cmd](scripts/upgrade-workflows.cmd) 执行第二行。
+
+```bash
+python -B -X utf8 scripts/upgrade_workflows.py --siblings
+python -B -X utf8 scripts/upgrade_workflows.py --siblings --latest --apply
+```
+
+只想更新指定项目时，把 `--siblings` 换成 `--project "../my-project"`。已识别的实体副本按文件增量更新，有未知定制的项目保留并报告。共享联接直接跟随源版本。不会安装到新项目或自动提交。搜索深度、例外、备份和回退见[升级说明](scripts/upgrade-workflows.md)。
 
 ### 产品方向还没确定时
 
