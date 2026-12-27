@@ -1,5 +1,7 @@
 """用真实旧版和隔离的临时项目验证批量升级的写入边界。"""
+import contextlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -252,10 +254,19 @@ class UpgradeTest(unittest.TestCase):
         git(origin, "add", "scripts/upgrade_workflows.py")
         git(origin, "commit", "-m", "old")
         git(self.root, "clone", "--no-hardlinks", str(origin), str(checkout))
-        script.write_text("import sys\nraise SystemExit(0 if sys.argv[1:]==['--siblings','--apply'] else 5)")
+        script.write_text(
+            "import sys\nprint('已更新')\nprint('保留定制', file=sys.stderr)\n"
+            "raise SystemExit(1 if sys.argv[1:]==['--siblings','--apply'] else 5)",
+            encoding="utf8",
+        )
         git(origin, "commit", "-am", "new")
         with patch.object(upgrade, "ROOT", checkout):
-            self.assertEqual(upgrade.main(["--siblings", "--apply", "--latest"]), 0)
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                status = upgrade.main(["--siblings", "--apply", "--latest"])
+            self.assertEqual(status, 1)
+            self.assertEqual(out.getvalue().strip(), "已更新")
+            self.assertEqual(err.getvalue().strip(), "保留定制")
             self.assertEqual(script.read_bytes(), (checkout / "scripts/upgrade_workflows.py").read_bytes())
             self.assertFalse(upgrade.update_source())
             git(checkout, "switch", "-c", "feature")

@@ -366,11 +366,16 @@ def main(argv=None):
         if args.latest and update_source():
             # 快进后按新版本执行，避免新旧清单混用。
             params = sys.argv[1:] if argv is None else argv
-            return subprocess.run(
+            # Windows 后台启动不保证继承控制台，显式接回新版本的结果和错误。
+            result = subprocess.run(
                 [sys.executable, "-B", "-X", "utf8", str(ROOT/"scripts/upgrade_workflows.py"),
                  *(s for s in params if s != "--latest")],
+                capture_output=True, encoding="utf8", errors="replace",
                 creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
-            ).returncode
+            )
+            sys.stdout.write(result.stdout)
+            sys.stderr.write(result.stderr)
+            return result.returncode
         return batch(args)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         print("升级中止", exc, file=sys.stderr)
